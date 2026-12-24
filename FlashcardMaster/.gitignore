@@ -1,0 +1,11 @@
+target/
+.history/
+.DS_Store
+__MACOSX/
+*.class
+.idea/
+.vscode/
+data/
+users.json
+users.dat
+decks/

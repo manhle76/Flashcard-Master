@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.controller.EditDeckController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="440" prefHeight="340" minWidth="360" minHeight="300">
+
+    <Label text="Edit deck" styleClass="dialog-title, title-edit" maxWidth="Infinity"/>
+
+    <VBox styleClass="dialog-body" spacing="8" VBox.vgrow="ALWAYS">
+
+        <Label text="Deck name" styleClass="label-front"/>
+        <TextField fx:id="nameField"/>
+
+        <Label text="Description (maximum 100 characters)" styleClass="hint"/>
+        <TextArea fx:id="descriptionArea" wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+               visible="false" managed="false"/>
+
+        <HBox spacing="8" alignment="CENTER_RIGHT">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+            <Button text="Cancel" styleClass="btn-outline, btn-md" onAction="#onCancel"/>
+            <Button text="Save"
+                    styleClass="btn-blue, btn-md" onAction="#onSave" defaultButton="true"/>
+        </HBox>
+
+    </VBox>
+</VBox>

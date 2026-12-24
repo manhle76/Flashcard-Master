@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.controller.DeckListController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="640" prefHeight="480" minWidth="480" minHeight="360">
+
+    <VBox styleClass="body" spacing="14" VBox.vgrow="ALWAYS">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="searchField" promptText="Search decks" HBox.hgrow="ALWAYS"/>
+            <Button text="Create deck" styleClass="btn-blue, btn-md" onAction="#onCreateDeck"/>
+            <Button text="About" styleClass="btn-outline, btn-md" onAction="#onAbout"/>
+            <Button text="Log out" styleClass="btn-outline, btn-md" onAction="#onLogout"/>
+        </HBox>
+
+        <ListView fx:id="deckList" styleClass="deck-list" VBox.vgrow="ALWAYS">
+            <placeholder>
+                <Label text="No decks found. Click &quot;Create deck&quot; to add one." styleClass="hint"/>
+            </placeholder>
+        </ListView>
+
+    </VBox>
+</VBox>

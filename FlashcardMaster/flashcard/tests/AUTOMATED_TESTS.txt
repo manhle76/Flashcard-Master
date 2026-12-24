@@ -1,0 +1,138 @@
+C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.1\plugins\maven-plugin\lib\maven3\bin\mvn.cmd -Didea.version=2026.2.1 -Dmaven.ext.class.path=C:\Program Files\JetBrains\IntelliJ IDEA 2026.2.1\plugins\maven-plugin\lib\intellij.maven.rt\maven-event-listener.jar -Djansi.passthrough=true -Dstyle.color=always -Dmaven.repo.local=C:\Users\harri\.m2\repository test -f pom.xml
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ------------------------< flashcard:flashcard >-------------------------
+[INFO] Building flashcard 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] 6 problems were encountered while building the effective model for org.openjfx:javafx-controls:jar:21 during dependency collection step for project (use -X to see details)
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ flashcard ---
+[INFO] Copying 11 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ flashcard ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ flashcard ---
+[INFO] skip non existing resourceDirectory C:\Users\harri\Downloads\Flashcard-final-about-screen\Flashcard-final\flashcard\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ flashcard ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ flashcard ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+WARNING: A restricted method in java.lang.System has been called
+WARNING: java.lang.System::load has been called by com.sun.glass.utils.NativeLibLoader in module javafx.graphics (file:/C:/Users/harri/.m2/repository/org/openjfx/javafx-graphics/21/javafx-graphics-21-win.jar)
+WARNING: Use --enable-native-access=javafx.graphics to avoid a warning for callers in this module
+WARNING: Restricted methods will be blocked in a future release unless native access is enabled
+
+[INFO] ---flashcard.controller.AuthControllerTest - 0.693 s
+[INFO]    +-- [OK] handleSignUp_showsErrorWhenFieldsAreEmpty - 0.168 s
+[INFO]    +-- [OK] showLogin_displaysLoginPane - 0.003 s
+[INFO]    +-- [OK] showSignUp_displaysSignUpPane - 0.002 s
+[INFO]    +-- [OK] handleSignUp_showsErrorWhenPasswordsDoNotMatch - 0.002 s
+[INFO]    +-- [OK] handleSignUp_registersAccountWhenInputIsValid - 0.051 s
+[INFO]    +-- [OK] handleLogin_showsErrorWhenFieldsAreEmpty - 0.003 s
+[INFO]    +-- [OK] handleLogin_showsErrorWhenCredentialsAreIncorrect - 0.002 s
+[INFO]    '-- [OK] handleLogin_startsSessionWhenCredentialsAreCorrect - 0.003 s
+[INFO] ---flashcard.model.CardTest - 0.007 s
+[INFO]    +-- [OK] rejectsANullAnswer - 0.003 s
+[INFO]    +-- [OK] rejectsAnEmptyQuestion - 0.001 s
+[INFO]    +-- [OK] editChangesBothSides - 0.001 s
+[INFO]    +-- [OK] aFailedEditLeavesTheCardUnchanged - 0.001 s
+[INFO]    '-- [OK] trimsTheTextOfBothSides - 0.001 s
+[INFO] ---flashcard.model.DeckTest - 0.007 s
+[INFO]    +-- [OK] theCardListCannotBeChangedFromOutside - 0.001 s
+[INFO]    +-- [OK] rejectsADescriptionThatIsTooLong - 0.001 s
+[INFO]    +-- [OK] needsAName - 0.001 s
+[INFO]    +-- [OK] aMissingDescriptionBecomesAnEmptyString - 0.001 s
+[INFO]    +-- [OK] twoCardsWithTheSameTextAreStillTwoDifferentCards - 0 s
+[INFO]    '-- [OK] removingACardThatIsNotInTheDeckReturnsFalse - 0.001 s
+[INFO] ---flashcard.model.FlashCardAppTest - 0.035 s
+[INFO]    +-- [OK] deleteDeckRemovesItAndAnUnknownDeckIsRefused - 0.002 s
+[INFO]    +-- [OK] aListenerMayRemoveItselfWhileBeingNotified - 0.001 s
+[INFO]    +-- [OK] renamingToTheNameOfAnotherDeckIsRejectedAndChangesNothing - 0.002 s
+[INFO]    +-- [OK] aRenamedDeckKeepsItsPlaceAndIsFoundByTheNewNameOnly - 0.001 s
+[INFO]    +-- [OK] decksKeepTheOrderTheyWereCreatedIn - 0.002 s
+[INFO]    +-- [OK] savingAnEditWithNoChangeDoesNotSaveOrNotify - 0.001 s
+[INFO]    +-- [OK] loadsTheSavedDecksWhenItStarts - 0 s
+[INFO]    +-- [OK] deleteCardRemovesOnlyThatCard - 0 s
+[INFO]    +-- [OK] createDeckSavesAndNotifiesOnce - 0.001 s
+[INFO]    +-- [OK] theDescriptionCanBeChangedWithoutChangingTheName - 0 s
+[INFO]    +-- [OK] anInvalidDeckEditLeavesTheDeckUnchanged - 0.001 s
+[INFO]    +-- [OK] aDuplicateDeckNameIsRejectedWithoutSavingOrNotifying - 0.002 s
+[INFO]    +-- [OK] aRenamedDeckCanStillBeChangedAndDeleted - 0.002 s
+[INFO]    +-- [OK] deletingACardThatIsAlreadyGoneDoesNotSaveAgain - 0 s
+[INFO]    +-- [OK] editDeckChangesNameAndDescriptionThenSavesAndNotifies - 0.002 s
+[INFO]    +-- [OK] listenersAreStillNotifiedWhenSavingFails - 0.002 s
+[INFO]    +-- [OK] addCardSavesAndNotifies - 0 s
+[INFO]    +-- [OK] editCardChangesTheCardSavesAndNotifies - 0 s
+[INFO]    +-- [OK] aRemovedListenerIsNotNotifiedAnyMore - 0 s
+[INFO]    '-- [OK] anInvalidCardIsNotAddedSavedOrAnnounced - 0.001 s
+[INFO] ---flashcard.model.PasswordHasherTest - 0.012 s
+[INFO]    +-- [OK] thePasswordItselfIsNotInTheStoredText - 0.002 s
+[INFO]    +-- [OK] theCorrectPasswordMatchesAndAWrongOneDoesNot - 0.003 s
+[INFO]    +-- [OK] storedTextCanBeCheckedByAHasherWithOtherSettings - 0.001 s
+[INFO]    +-- [OK] theSamePasswordGivesADifferentStoredTextEveryTime - 0.001 s
+[INFO]    +-- [OK] emptyNullAndDamagedInputNeverMatchAndNeverCrash - 0.001 s
+[INFO]    '-- [OK] rejectsAnInvalidIterationCount - 0.001 s
+[INFO] ---flashcard.model.StudySessionTest - 0.015 s
+[INFO]    +-- [OK] ratingAnAlreadyFinishedSessionThrowsIllegalStateException - 0.005 s
+[INFO]    +-- [OK] ratingTheLastCardHardOrMediumShowsItAgain - 0.001 s
+[INFO]    +-- [OK] easyEverywhereFinishesTheRound - 0.001 s
+[INFO]    +-- [OK] hardShowsTheCardAgainHalfWayThroughTheRest - 0 s
+[INFO]    +-- [OK] discardingTheOnlyCardFinishesTheRound - 0.001 s
+[INFO]    +-- [OK] ratingNullStrategyThrowsNullPointerException - 0 s
+[INFO]    +-- [OK] discardingACardThatIsNotQueuedChangesNothing - 0 s
+[INFO]    +-- [OK] hardWithOnlyOneOtherCardDoesNotRepeatTheSameCardStraightAway - 0 s
+[INFO]    +-- [OK] aDeletedCardIsNotShownAgainEvenIfItWasPutBackInTheQueue - 0 s
+[INFO]    +-- [OK] theSessionWorksOnACopyOfTheDeck - 0.001 s
+[INFO]    +-- [OK] masteredNeverPassesTheTotal - 0 s
+[INFO]    +-- [OK] customStrategyInsertsCardAtReturnedOffset - 0.001 s
+[INFO]    +-- [OK] mediumShowsTheCardAgainAfterAllTheOthers - 0 s
+[INFO]    '-- [OK] anEmptyDeckIsFinishedAtOnceInsteadOfCrashing - 0.001 s
+[INFO] ---flashcard.model.UserManagerTest - 0.026 s
+[INFO]    +-- [OK] bothKindsOfApplicationErrorCanBeCaughtAsOne - 0 s
+[INFO]    +-- [OK] anAccountThatCouldNotBeSavedDoesNotExist - 0.002 s
+[INFO]    +-- [OK] usernamesAreNotCaseSensitiveAndCannotBeUsedTwice - 0.003 s
+[INFO]    +-- [OK] anAccountCanBeCreatedAndThenUsedToLogIn - 0 s
+[INFO]    +-- [OK] aDamagedAccountFileStopsTheStartInsteadOfStartingEmpty - 0.002 s
+[INFO]    +-- [OK] accountsAreStillThereAfterARestart - 0.003 s
+[INFO]    +-- [OK] registeringDoesNotLogThePersonIn - 0.001 s
+[INFO]    +-- [OK] thePasswordIsNeverKeptInPlainText - 0.001 s
+[INFO]    +-- [OK] rejectsUsernamesThatAreUnsafeOrTheWrongLength - 0.001 s
+[INFO]    +-- [OK] rejectsPasswordsThatAreTooShort - 0.002 s
+[INFO]    +-- [OK] loggingOutForgetsTheCurrentUser - 0.001 s
+[INFO]    +-- [OK] registeringSavesTheAccountOnce - 0.002 s
+[INFO]    '-- [OK] aWrongPasswordAndAnUnknownUserGetTheSameMessage - 0.001 s
+[INFO] ---flashcard.persistence.DataFolderTest - 0.018 s
+[INFO]    +-- [OK] keepsUsingAFolderThatAlreadyHoldsSavedData - 0.005 s
+[INFO]    +-- [OK] ifNothingWorksTheFirstFolderIsReturnedSoSavingCanReportAClearError - 0.004 s
+[INFO]    '-- [OK] usesTheFirstFolderThatCanReallyBeCreated - 0.007 s
+[INFO] ---flashcard.persistence.JsonDeckRepositoryTest - 0.210 s
+[INFO]    +-- [OK] savedDecksComeBackExactlyAsSaved - 0.176 s
+[INFO]    +-- [OK] aDamagedFileIsReportedAndLeftUntouched - 0.010 s
+[INFO]    +-- [OK] readsTheFileFormatThatEarlierVersionsWrote - 0.003 s
+[INFO]    +-- [OK] aMissingFileMeansNoDecksYet - 0.004 s
+[INFO]    '-- [OK] savingTwiceReplacesTheFileAndLeavesNoTemporaryFile - 0.010 s
+[INFO] ---flashcard.persistence.JsonUserRepositoryTest - 0.036 s
+[INFO]    +-- [OK] aMissingFileMeansNobodyHasSignedUpYet - 0.005 s
+[INFO]    +-- [OK] theFileNeverContainsThePassword - 0.007 s
+[INFO]    +-- [OK] aDamagedFileIsReportedAndLeftUntouched - 0.006 s
+[INFO]    +-- [OK] savedAccountsComeBackAndKeepTheirOrder - 0.008 s
+[INFO]    '-- [OK] aFileThatIsNotAListOfAccountsIsReported - 0.004 s
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 85, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.354 s
+[INFO] Finished at: 2026-12-02T19:51:35-08:00
+[INFO] ------------------------------------------------------------------------

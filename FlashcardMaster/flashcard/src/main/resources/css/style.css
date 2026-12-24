@@ -1,0 +1,552 @@
+/* Flashcards: colorful Anki-style theme (shared by all screens) */
+
+/* Palette. Defined on * so every screen (and Scene Builder) can see it.
+   Change a hex value here and it updates everywhere. */
+* {
+    -c-purple-bg: #dedaff;
+    -c-purple-text: #5a3fc0;
+
+    -c-blue: #2a75d6;
+    -c-blue-bg: #cde0f8;
+    -c-blue-text: #1d4f9c;
+
+    -c-green-bg: #c8e8c8;
+    -c-green-text: #14701e;
+
+    -c-amber-bg: #f9deab;
+    -c-amber-text: #7a4b00;
+
+    -c-red-bg: #fbd5d5;
+    -c-red-text: #9c2a2a;
+
+    -c-border: #cfd2d8;
+    -c-text: #22252b;
+    -c-muted: #6b7280;
+}
+
+/* ----- Window (root of every screen) ----- */
+.window {
+    -fx-background-color: white;
+    -fx-font-family: "Segoe UI", "Arial";
+    -fx-font-size: 14px;
+}
+
+.body {
+    -fx-padding: 16 20 20 20;
+}
+
+.dialog-body {
+    -fx-padding: 14 18 16 18;
+}
+
+/* ----- Title bar (deck list screen) ----- */
+.title-bar {
+    -fx-background-color: -c-purple-bg;
+    -fx-padding: 10 16 10 16;
+}
+
+.title-text {
+    -fx-text-fill: -c-purple-text;
+    -fx-font-size: 15px;
+}
+
+/*  Deck list: each deck is a card  */
+.deck-list,
+.deck-list:focused {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.deck-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 4 0 4 0;
+    -fx-border-color: transparent;
+}
+
+.deck-list .list-cell:empty {
+    -fx-background-color: transparent;
+}
+
+.deck-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #e1e4ea;
+    -fx-border-radius: 10;
+    -fx-padding: 12 14 12 14;
+}
+
+.deck-list .list-cell:filled:hover .deck-card {
+    -fx-background-color: #f1f6ff;
+    -fx-border-color: #b9cdf0;
+    -fx-cursor: hand;
+}
+
+.deck-list .list-cell:filled:selected .deck-card {
+    -fx-background-color: -c-blue-bg;
+    -fx-border-color: #9dbbea;
+}
+
+.deck-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-text;
+}
+
+
+.deck-list .list-cell:filled:selected .deck-title {
+    -fx-text-fill: -c-blue-text;
+}
+
+/* colored strip on the left, colored count pill (3 colors, repeating) */
+.deck-strip {
+    -fx-background-radius: 3;
+}
+
+.deck-pill {
+    -fx-font-size: 12px;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 12;
+}
+
+.accent-0 .deck-strip {
+    -fx-background-color: -c-blue;
+}
+
+.accent-1 .deck-strip {
+    -fx-background-color: -c-green-text;
+}
+
+.accent-2 .deck-strip {
+    -fx-background-color: -c-amber-text;
+}
+
+.accent-0 .deck-pill {
+    -fx-background-color: -c-blue-bg;
+    -fx-text-fill: -c-blue-text;
+}
+
+.accent-1 .deck-pill {
+    -fx-background-color: -c-green-bg;
+    -fx-text-fill: -c-green-text;
+}
+
+.accent-2 .deck-pill {
+    -fx-background-color: -c-amber-bg;
+    -fx-text-fill: -c-amber-text;
+}
+
+.deck-list .list-cell:filled:selected .deck-pill {
+    -fx-background-color: white;
+}
+
+
+.deck-list .list-cell:filled:selected .btn-mini-study {
+    -fx-background-color: -c-blue;
+    -fx-text-fill: white;
+}
+
+.btn-mini-edit {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-muted;
+    -fx-background-radius: 8;
+    -fx-padding: 6 9 6 9;
+    -fx-cursor: hand;
+}
+
+.btn-mini-edit:hover {
+    -fx-background-color: -c-amber-bg;
+    -fx-text-fill: -c-amber-text;
+}
+
+.btn-mini-delete {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-muted;
+    -fx-background-radius: 8;
+    -fx-padding: 6 9 6 9;
+    -fx-cursor: hand;
+}
+
+.btn-mini-delete:hover {
+    -fx-background-color: -c-red-bg;
+    -fx-text-fill: -c-red-text;
+}
+
+/* slim, modern scroll bar */
+.deck-list .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12;
+}
+
+.deck-list .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.deck-list .scroll-bar .thumb {
+    -fx-background-color: #c4c8d0;
+    -fx-background-radius: 6;
+}
+
+.deck-list .scroll-bar .thumb:hover {
+    -fx-background-color: #9aa0ab;
+}
+
+.deck-list .scroll-bar .increment-button,
+.deck-list .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.deck-list .scroll-bar .increment-arrow,
+.deck-list .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+/* Buttons */
+.btn-blue,
+.btn-blue-soft,
+.btn-green,
+.btn-amber,
+.btn-red,
+.btn-outline {
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+/* sizes: lg = main screens, md = dialogs */
+
+
+.btn-lg {
+    -fx-padding: 10 24 10 24;
+}
+
+.btn-md {
+    -fx-padding: 8 18 8 18;
+}
+
+.btn-wide {
+    -fx-padding: 10 36 10 36;
+}
+
+.btn-blue {
+    -fx-background-color: -c-blue;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.btn-blue:hover {
+    -fx-background-color: derive(-c-blue, -12%);
+}
+
+.btn-blue-soft {
+    -fx-background-color: -c-blue-bg;
+    -fx-text-fill: -c-blue-text;
+}
+
+.btn-blue-soft:hover {
+    -fx-background-color: derive(-c-blue-bg, -6%);
+}
+
+.btn-green {
+    -fx-background-color: -c-green-bg;
+    -fx-text-fill: -c-green-text;
+}
+
+.btn-green:hover {
+    -fx-background-color: derive(-c-green-bg, -6%);
+}
+
+.btn-amber {
+    -fx-background-color: -c-amber-bg;
+    -fx-text-fill: -c-amber-text;
+}
+
+.btn-amber:hover {
+    -fx-background-color: derive(-c-amber-bg, -6%);
+}
+
+.btn-red {
+    -fx-background-color: -c-red-bg;
+    -fx-text-fill: -c-red-text;
+}
+
+.btn-red:hover {
+    -fx-background-color: derive(-c-red-bg, -6%);
+}
+
+.btn-outline {
+    -fx-background-color: white;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+    -fx-text-fill: -c-text;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+/* Add card window: Close and Add buttons.
+   Same size and same white look when not hovered. */
+.btn-action,
+.btn-action:default {
+    -fx-background-color: white;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-text-fill: -c-text;
+    -fx-padding: 8 18 8 18;
+    -fx-min-width: 90;
+    -fx-pref-width: 90;
+    -fx-cursor: hand;
+}
+
+/* Close turns red on hover */
+.btn-close:hover {
+    -fx-background-color: -c-red-bg;
+    -fx-border-color: -c-red-text;
+    -fx-text-fill: -c-red-text;
+}
+
+/* Add turns blue on hover */
+.btn-add:hover {
+    -fx-background-color: -c-blue;
+    -fx-border-color: -c-blue;
+    -fx-text-fill: white;
+}
+
+/* Study screen */
+.study-header {
+    -fx-background-color: -c-amber-bg;
+    -fx-padding: 9 16 9 16;
+}
+
+.study-header .label {
+    -fx-text-fill: -c-amber-text;
+}
+
+.card {
+    -fx-background-color: -c-blue-bg;
+    -fx-background-radius: 12;
+    -fx-border-color: #a9bfdc;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+}
+
+.card-question {
+    -fx-font-size: 19px;
+    -fx-text-fill: -c-blue-text;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.card-answer {
+    -fx-font-size: 16px;
+    -fx-text-fill: -c-green-text;
+    -fx-text-alignment: center;
+    -fx-alignment: center;
+}
+
+.card-divider .line {
+    -fx-border-color: #9fb3d1 transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* scroll area around the card (long text scrolls inside the card) */
+.card-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.card-scroll>.viewport {
+    -fx-background-color: transparent;
+}
+
+/* "Deck finished" box */
+.finish-card {
+    -fx-background-color: -c-green-bg;
+    -fx-background-radius: 12;
+    -fx-border-color: #a5d2a5;
+    -fx-border-radius: 12;
+    -fx-padding: 24;
+}
+
+.finish-title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -c-green-text;
+}
+
+.finish-text {
+    -fx-font-size: 15px;
+    -fx-text-fill: -c-green-text;
+}
+
+/* Dialogs: Add card, Edit card, Create deck */
+.dialog-title {
+    -fx-padding: 9 16 9 16;
+}
+
+.title-edit {
+    -fx-background-color: -c-amber-bg;
+    -fx-text-fill: -c-amber-text;
+}
+
+.title-create {
+    -fx-background-color: -c-blue-bg;
+    -fx-text-fill: -c-blue-text;
+}
+
+.hint {
+    -fx-text-fill: -c-muted;
+}
+
+.deck-name {
+    -fx-text-fill: -c-text;
+    -fx-font-weight: bold;
+}
+
+.label-front {
+    -fx-text-fill: -c-blue-text;
+    -fx-font-size: 13px;
+}
+
+.label-back {
+    -fx-text-fill: -c-green-text;
+    -fx-font-size: 13px;
+}
+
+.error-label {
+    -fx-text-fill: -c-red-text;
+    -fx-font-size: 13px;
+}
+
+/* Single-line text box: rounded gray border, blue when focused */
+.text-field {
+    -fx-background-color: -c-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+    -fx-padding: 8 10 8 10;
+}
+
+.text-field:focused {
+    -fx-background-color: -c-blue, white;
+}
+
+/* Multi-line text boxes: same look */
+.text-area {
+    -fx-background-color: -c-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 8, 7;
+}
+
+.text-area:focused {
+    -fx-background-color: -c-blue, white;
+}
+
+.text-area .scroll-pane,
+.text-area .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 7;
+}
+
+/* Deck dropdown */
+.combo-box-base,
+.combo-box-base:focused {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 8;
+}
+
+/* Card list screen */
+
+/* question list: bordered box, rows with hover and selection */
+.question-list,
+.question-list:focused {
+    -fx-background-color: -c-border, white;
+    -fx-background-insets: 0, 1;
+    -fx-background-radius: 10, 9;
+    -fx-padding: 4;
+}
+
+.question-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 9 12 9 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: -c-text;
+    -fx-border-color: transparent transparent #e4e6ea transparent;
+}
+
+.question-list .list-cell:filled:hover {
+    -fx-background-color: #f1f6ff;
+    -fx-cursor: hand;
+}
+
+.question-list .list-cell:filled:selected,
+.question-list .list-cell:filled:selected:focused {
+    -fx-background-color: -c-blue-bg;
+    -fx-text-fill: -c-blue-text;
+    -fx-background-radius: 6;
+}
+
+.question-list .list-cell:empty {
+    -fx-border-color: transparent;
+}
+
+.question-list .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12;
+}
+
+.question-list .scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.question-list .scroll-bar .thumb {
+    -fx-background-color: #c4c8d0;
+    -fx-background-radius: 6;
+}
+
+.question-list .scroll-bar .increment-button,
+.question-list .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.question-list .scroll-bar .increment-arrow,
+.question-list .scroll-bar .decrement-arrow {
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+
+/* answer panel on the right */
+.answer-card {
+    -fx-background-color: -c-blue-bg;
+    -fx-background-radius: 12;
+    -fx-border-color: #a9bfdc;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+}
+
+.deck-list .list-cell:filled:selected .deck-pill,
+.deck-list .list-cell:filled:selected:focused .deck-pill,
+.deck-list .list-cell:filled:selected:hover .deck-pill {
+    -fx-background-color: white;
+    -fx-text-fill: -c-text;
+}
+
+.success-popup {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-padding: 10px 15px;
+    -fx-background-radius: 5px;
+    -fx-font-size: 14px;
+}

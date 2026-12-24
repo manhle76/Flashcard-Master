@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox minHeight="420" minWidth="480" prefHeight="540" prefWidth="560" styleClass="window" stylesheets="@../css/style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="flashcard.controller.AboutController">
+
+    <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="card-scroll" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+        <VBox spacing="16" styleClass="body">
+            <padding>
+                <Insets top="18" right="24" bottom="18" left="24" />
+            </padding>
+
+            <VBox spacing="4">
+                <Label styleClass="title" text="About Flashcard Master" />
+                <Label styleClass="hint" text="Learn how to create and manage your flashcards." wrapText="true" />
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="8">
+                <Label styleClass="section-title" text="How to create a card" />
+                <Label text="1. Create a deck by clicking the &quot;Create Deck&quot; button near the search bar." wrapText="true" />
+                <Label text="2. Double click the chosen deck (you could search for decks with search bar)." wrapText="true" />
+                <Label text="3. Click Add Card to open the card form." wrapText="true" />
+                <Label text="4. Enter your question in Front and its answer in Back." wrapText="true" />
+                <Label text="5. Click Add to save the card. Add more cards, then close the form." wrapText="true" />
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="8">
+                <Label styleClass="section-title" text="Study rules" />
+                <Label text="1. Choose a deck with at least one card." wrapText="true" />
+                <Label text="2. Click &quot;Study&quot; button." wrapText="true" />
+                <Label text="3. Try your best to remember the current card's answer." wrapText="true" />
+                <Label text="4. If you mark a card Easy, it won't be shown again." wrapText="true" />
+                <Label text="5. If you mark a card Medium, it will come back after the other cards." wrapText="true" />
+                <Label text="6. If you mark a card Hard, it will come back soon." wrapText="true" />
+                <Label text="7. Your study is done when all cards are marked Easy (or if you close the study window)." wrapText="true" />
+            </VBox>
+
+            <Separator />
+
+            <VBox spacing="8">
+                <Label styleClass="section-title" text="Editing a card" />
+                <Label text="Select a card and click Edit, or double-click its question." wrapText="true" />
+            </VBox>
+
+        </VBox>
+    </ScrollPane>
+
+    <HBox alignment="CENTER_RIGHT" VBox.vgrow="NEVER">
+        <padding>
+            <Insets bottom="16" left="20" right="20" top="10" />
+        </padding>
+        <Button fx:id="closeButton" defaultButton="true" onAction="#onClose" styleClass="btn-blue, btn-md" text="Close" />
+    </HBox>
+
+</VBox>

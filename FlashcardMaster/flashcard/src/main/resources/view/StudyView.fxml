@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.controller.StudyController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="640" prefHeight="560" minWidth="560" minHeight="480">
+
+    <HBox styleClass="study-header" alignment="CENTER_LEFT">
+        <Label fx:id="deckNameLabel" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Label fx:id="progressLabel"/>
+    </HBox>
+
+    <VBox styleClass="body" alignment="CENTER" spacing="22" VBox.vgrow="ALWAYS">
+
+        <ScrollPane fx:id="cardScroll" styleClass="card-scroll"
+                    fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER"
+                    maxWidth="560" minHeight="300" prefHeight="300" maxHeight="300">
+
+            <VBox styleClass="card" alignment="CENTER" spacing="14">
+
+                <Label fx:id="questionLabel" styleClass="card-question" wrapText="true"
+                       maxWidth="Infinity"/>
+                
+                <VBox fx:id="answerBox" alignment="CENTER" spacing="14"
+                      visible="false" managed="false">
+                    <Separator styleClass="card-divider" maxWidth="300"/>
+                    <Label fx:id="answerLabel" styleClass="card-answer" wrapText="true"
+                           maxWidth="Infinity"/>
+                </VBox>
+            </VBox>
+
+        </ScrollPane>
+
+        <GridPane fx:id="buttonRow" maxWidth="560">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="22" halignment="LEFT"/>
+                <ColumnConstraints percentWidth="56" halignment="CENTER"/>
+                <ColumnConstraints percentWidth="22" halignment="RIGHT"/>
+            </columnConstraints>
+
+            <Button text="✎  Edit" styleClass="btn-outline, btn-lg" onAction="#onEdit"
+                    GridPane.columnIndex="0"/>
+
+            <StackPane GridPane.columnIndex="1">
+                <Button fx:id="showAnswerButton" text="Show Answer"
+                        styleClass="btn-blue, btn-lg, btn-wide" onAction="#onShowAnswer"/>
+
+                <HBox fx:id="ratingBox" spacing="8" alignment="CENTER"
+                      visible="false" managed="false">
+                    <Button text="Hard" styleClass="btn-red, btn-lg" onAction="#onHard"/>
+                    <Button text="Medium" styleClass="btn-amber, btn-lg" onAction="#onMedium"/>
+                    <Button text="Easy" styleClass="btn-green, btn-lg" onAction="#onEasy"/>
+                </HBox>
+            </StackPane>
+        </GridPane>
+
+        <VBox fx:id="finishedBox" styleClass="finish-card" alignment="CENTER" spacing="14"
+              maxWidth="560" minHeight="170" visible="false" managed="false">
+            <Label text="Deck finished!" styleClass="finish-title"/>
+            <Label fx:id="finishedSummaryLabel" styleClass="finish-text"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="Study again" styleClass="btn-blue-soft, btn-lg" onAction="#onStudyAgain"/>
+                <Button fx:id="doneButton" text="Done"
+                        styleClass="btn-green, btn-lg" onAction="#onDone"/>
+            </HBox>
+        </VBox>
+
+    </VBox>
+</VBox>

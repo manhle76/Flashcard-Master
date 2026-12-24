@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="flashcard.controller.EditCardController"
+      stylesheets="@../css/style.css"
+      styleClass="window"
+      prefWidth="480" prefHeight="440" minWidth="380" minHeight="360">
+
+    <Label text="Edit card" styleClass="dialog-title, title-edit" maxWidth="Infinity"/>
+
+    <VBox styleClass="dialog-body" spacing="8" VBox.vgrow="ALWAYS">
+
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Deck" styleClass="hint" minWidth="40"/>
+            <Label fx:id="deckNameLabel" styleClass="deck-name"/>
+        </HBox>
+
+        <Label text="Front" styleClass="label-front"/>
+        <TextArea fx:id="frontArea" wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <Label text="Back" styleClass="label-back"/>
+        <TextArea fx:id="backArea" wrapText="true" minHeight="60" VBox.vgrow="ALWAYS"/>
+
+        <Label fx:id="errorLabel" styleClass="error-label" wrapText="true"
+               visible="false" managed="false"/>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <VBox.margin><Insets top="6"/></VBox.margin>
+            <Button text="Delete card" styleClass="btn-red, btn-md" onAction="#onDelete"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Cancel" styleClass="btn-outline, btn-md" onAction="#onCancel"/>
+            <Button text="Save"
+                    styleClass="btn-blue, btn-md" onAction="#onSave" defaultButton="true"/>
+        </HBox>
+
+    </VBox>
+</VBox>

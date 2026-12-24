@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<StackPane fx:id="rootPane" prefHeight="420.0" prefWidth="350.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="flashcard.controller.AuthController">
+    <children>
+
+        <VBox fx:id="loginPane" alignment="CENTER" spacing="15.0">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-radius: 5;">
+               <children>
+                  <StackPane prefHeight="150.0" prefWidth="200.0" HBox.hgrow="ALWAYS">
+                     <children>
+                            <Label alignment="CENTER" contentDisplay="CENTER" text="Flashcard Master" textAlignment="CENTER" textFill="#2d37a4">
+                                <font>
+                                    <Font name="System Bold" size="24.0" />
+                                </font>
+                            </Label>
+                     </children>
+                  </StackPane>
+               </children>
+            </HBox>
+                <TextField fx:id="loginUserField" prefHeight="38.0" promptText="Username" style="-fx-background-radius: 5; -fx-border-color: #ccc; -fx-border-radius: 5;" />
+                <PasswordField fx:id="loginPassField" prefHeight="38.0" promptText="Password" style="-fx-background-radius: 5; -fx-border-color: #ccc; -fx-border-radius: 5;" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleLogin" prefHeight="38.0" style="-fx-background-color: #0078d7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;" text="Log In" />
+                <Label fx:id="loginMessageLabel" wrapText="true" />
+                <Hyperlink onAction="#showSignUp" text="Don't have an account? Sign Up" textFill="#2d37a4" />
+            </children>
+        </VBox>
+
+        <VBox fx:id="signUpPane" alignment="CENTER" spacing="15.0" visible="false">
+            <padding>
+                <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+            </padding>
+            <children>
+                <Label text="Create Account">
+                    <font>
+                        <Font name="System Bold" size="24.0" />
+                    </font>
+                </Label>
+                <TextField fx:id="signUpUserField" prefHeight="38.0" promptText="Choose a Username" style="-fx-background-radius: 5; -fx-border-color: #ccc; -fx-border-radius: 5;" />
+                <PasswordField fx:id="signUpPassField" prefHeight="38.0" promptText="Create Password" style="-fx-background-radius: 5; -fx-border-color: #ccc; -fx-border-radius: 5;" />
+                <PasswordField fx:id="signUpConfirmField" prefHeight="38.0" promptText="Confirm Password" style="-fx-background-radius: 5; -fx-border-color: #ccc; -fx-border-radius: 5;" />
+                <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleSignUp" prefHeight="38.0" style="-fx-background-color: #0078d7; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-cursor: hand;" text="Sign Up" />
+                <Label fx:id="signUpMessageLabel" wrapText="true" />
+                <Hyperlink onAction="#showLogin" text="Already have an account? Log In" />
+            </children>
+        </VBox>
+
+    </children>
+</StackPane>
